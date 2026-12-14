@@ -1,0 +1,411 @@
+{
+  "title": "Семейная новогодняя киноподборка",
+  "description": "Игровые фильмы и мультфильмы для семейного просмотра. Рейтинги IMDb ориентировочные и могут меняться; возрастные рекомендации — ориентир для родителей.",
+  "filters": {
+    "minimum_imdb_rating": 6.0,
+    "maximum_movies_per_section": 15,
+    "target_audience": "Дети 5 и 8 лет и взрослые",
+    "content_policy": "Исключены хорроры, триллеры, мрачные истории и фильмы с явно взрослым содержанием. Возрастные рекомендации требуют родительской оценки."
+  },
+  "sections": [
+    {
+      "id": "modern_christmas_hits",
+      "name": "Современные рождественские хиты",
+      "years": "2010–2025",
+      "format": "Игровые фильмы",
+      "movies": [
+        {
+          "title": "Лучшая рождественская постановка",
+          "original_title": "The Best Christmas Pageant Ever",
+          "year": 2024,
+          "imdb": 7.3,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Человек, который изобрёл Рождество",
+          "original_title": "The Man Who Invented Christmas",
+          "year": 2017,
+          "imdb": 7.0,
+          "age_recommendation": "9+"
+        },
+        {
+          "title": "Рождественские хроники",
+          "original_title": "The Christmas Chronicles",
+          "year": 2018,
+          "imdb": 7.0,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Мальчик по имени Рождество",
+          "original_title": "A Boy Called Christmas",
+          "year": 2021,
+          "imdb": 6.7,
+          "age_recommendation": "8+"
+        },
+        {
+          "title": "8-битное Рождество",
+          "original_title": "8-Bit Christmas",
+          "year": 2021,
+          "imdb": 6.7,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Путешествие в Вифлеем",
+          "original_title": "Journey to Bethlehem",
+          "year": 2023,
+          "imdb": 6.5,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Ноэль",
+          "original_title": "Noelle",
+          "year": 2019,
+          "imdb": 6.3,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Миссия: Красный",
+          "original_title": "Red One",
+          "year": 2024,
+          "imdb": 6.2,
+          "age_recommendation": "10+",
+          "parent_note": "Много экшена и драк; для младшего ребёнка может быть слишком интенсивным."
+        },
+        {
+          "title": "Рождественские хроники 2",
+          "original_title": "The Christmas Chronicles: Part Two",
+          "year": 2020,
+          "imdb": 6.0,
+          "age_recommendation": "7+"
+        }
+      ]
+    },
+    {
+      "id": "classic_live_action_family",
+      "name": "Классика зарубежного семейного кино",
+      "years": "1994–2009",
+      "format": "Игровые фильмы",
+      "movies": [
+        {
+          "title": "Эльф",
+          "original_title": "Elf",
+          "year": 2003,
+          "imdb": 7.1,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Чудо на 34-й улице",
+          "original_title": "Miracle on 34th Street",
+          "year": 1994,
+          "imdb": 6.7,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Санта-Клаус",
+          "original_title": "The Santa Clause",
+          "year": 1994,
+          "imdb": 6.6,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Последний отпуск",
+          "original_title": "Last Holiday",
+          "year": 2006,
+          "imdb": 6.6,
+          "age_recommendation": "10+",
+          "parent_note": "Спокойная комедия; темы болезни и смерти обсуждаются в сюжете."
+        }
+      ]
+    },
+    {
+      "id": "animated_christmas_winter",
+      "name": "Мультфильмы: рождественские и новогодние",
+      "years": "Все годы",
+      "format": "Зарубежная и советская анимация; полнометражные и короткометражные",
+      "movies": [
+        {
+          "title": "Рождество Чарли Брауна",
+          "original_title": "A Charlie Brown Christmas",
+          "year": 1965,
+          "imdb": 8.3,
+          "age_recommendation": "5+"
+        },
+        {
+          "title": "Клаус",
+          "original_title": "Klaus",
+          "year": 2019,
+          "imdb": 8.2,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Зима в Простоквашино",
+          "original_title": "Winter in Prostokvashino",
+          "year": 1984,
+          "imdb": 8.2,
+          "age_recommendation": "4+"
+        },
+        {
+          "title": "Снеговик",
+          "original_title": "The Snowman",
+          "year": 1982,
+          "imdb": 8.2,
+          "age_recommendation": "4+"
+        },
+        {
+          "title": "Двенадцать месяцев",
+          "original_title": "Twelve Months",
+          "year": 1956,
+          "imdb": 7.7,
+          "age_recommendation": "5+"
+        },
+        {
+          "title": "Снеговик-почтовик",
+          "original_title": "The Snowman Postman",
+          "year": 1955,
+          "imdb": 7.7,
+          "age_recommendation": "4+"
+        },
+        {
+          "title": "Умка ищет друга",
+          "original_title": "Umka Is Looking for a Friend",
+          "year": 1970,
+          "imdb": 7.5,
+          "age_recommendation": "4+"
+        },
+        {
+          "title": "Когда зажигаются ёлки",
+          "original_title": "When the Christmas Trees Are Lit",
+          "year": 1950,
+          "imdb": 7.3,
+          "age_recommendation": "4+"
+        },
+        {
+          "title": "Микки: Однажды под Рождество",
+          "original_title": "Mickey's Once Upon a Christmas",
+          "year": 1999,
+          "imdb": 7.2,
+          "age_recommendation": "4+"
+        },
+        {
+          "title": "Хранители снов",
+          "original_title": "Rise of the Guardians",
+          "year": 2012,
+          "imdb": 7.2,
+          "age_recommendation": "7+",
+          "parent_note": "Есть напряжённые и местами пугающие сцены."
+        },
+        {
+          "title": "Секретная служба Санта-Клауса",
+          "original_title": "Arthur Christmas",
+          "year": 2011,
+          "imdb": 7.1,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Анжела и Рождество",
+          "original_title": "Angela's Christmas",
+          "year": 2017,
+          "imdb": 7.0,
+          "age_recommendation": "5+"
+        },
+        {
+          "title": "То самое Рождество",
+          "original_title": "That Christmas",
+          "year": 2024,
+          "imdb": 6.8,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Полярный экспресс",
+          "original_title": "The Polar Express",
+          "year": 2004,
+          "imdb": 6.6,
+          "age_recommendation": "7+",
+          "parent_note": "Некоторые эпизоды могут быть напряжёнными для чувствительных детей."
+        },
+        {
+          "title": "Гринч",
+          "original_title": "The Grinch",
+          "year": 2018,
+          "imdb": 6.4,
+          "age_recommendation": "6+"
+        }
+      ]
+    },
+    {
+      "id": "soviet_fairy_tales_films",
+      "name": "Советские сказки и фильмы",
+      "years": "Все годы",
+      "format": "Игровые фильмы",
+      "movies": [
+        {
+          "title": "Вечера на хуторе близ Диканьки",
+          "original_title": "Evenings on a Farm Near Dikanka",
+          "year": 1961,
+          "imdb": 7.4,
+          "age_recommendation": "8+",
+          "parent_note": "Есть фантастические и немного жутковатые эпизоды."
+        },
+        {
+          "title": "Снежная королева",
+          "original_title": "The Snow Queen",
+          "year": 1966,
+          "imdb": 7.1,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Снежная сказка",
+          "original_title": "The Snow Fairy Tale",
+          "year": 1959,
+          "imdb": 7.0,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Новогодние приключения Маши и Вити",
+          "original_title": "Masha and Vitya's New Year Adventures",
+          "year": 1975,
+          "imdb": 6.9,
+          "age_recommendation": "5+"
+        },
+        {
+          "title": "Морозко",
+          "original_title": "Jack Frost",
+          "year": 1964,
+          "imdb": 6.4,
+          "age_recommendation": "5+"
+        }
+      ]
+    },
+    {
+      "id": "family_fantasy_adventure",
+      "name": "Семейное фэнтези и приключения",
+      "years": "Разные годы",
+      "format": "Игровые фильмы",
+      "movies": [
+        {
+          "title": "Приключения Паддингтона 2",
+          "original_title": "Paddington 2",
+          "year": 2017,
+          "imdb": 7.8,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Хранитель времени",
+          "original_title": "Hugo",
+          "year": 2011,
+          "imdb": 7.5,
+          "age_recommendation": "8+"
+        },
+        {
+          "title": "Приключения Паддингтона",
+          "original_title": "Paddington",
+          "year": 2014,
+          "imdb": 7.3,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Джуманджи",
+          "original_title": "Jumanji",
+          "year": 1995,
+          "imdb": 7.1,
+          "age_recommendation": "9+",
+          "parent_note": "Есть опасные и пугающие приключенческие сцены."
+        },
+        {
+          "title": "Зачарованная",
+          "original_title": "Enchanted",
+          "year": 2007,
+          "imdb": 7.1,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Хроники Нарнии: Лев, колдунья и волшебный шкаф",
+          "original_title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+          "year": 2005,
+          "imdb": 6.9,
+          "age_recommendation": "8+",
+          "parent_note": "Есть битвы и страшные фантастические персонажи."
+        },
+        {
+          "title": "Бэйб: Четвероногий малыш",
+          "original_title": "Babe",
+          "year": 1995,
+          "imdb": 6.9,
+          "age_recommendation": "5+"
+        },
+        {
+          "title": "Питер Пэн",
+          "original_title": "Peter Pan",
+          "year": 2003,
+          "imdb": 6.8,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Чарли и шоколадная фабрика",
+          "original_title": "Charlie and the Chocolate Factory",
+          "year": 2005,
+          "imdb": 6.7,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Большой и добрый великан",
+          "original_title": "The BFG",
+          "year": 2016,
+          "imdb": 6.3,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Затура: Космическое приключение",
+          "original_title": "Zathura: A Space Adventure",
+          "year": 2005,
+          "imdb": 6.2,
+          "age_recommendation": "8+",
+          "parent_note": "Есть напряжённые фантастические эпизоды."
+        },
+        {
+          "title": "Стюарт Литтл",
+          "original_title": "Stuart Little",
+          "year": 1999,
+          "imdb": 6.0,
+          "age_recommendation": "5+"
+        }
+      ]
+    },
+    {
+      "id": "family_comedy_adventure",
+      "name": "Семейные комедии и приключения",
+      "years": "Разные годы",
+      "format": "Игровые фильмы",
+      "movies": [
+        {
+          "title": "Ловушка для родителей",
+          "original_title": "The Parent Trap",
+          "year": 1998,
+          "imdb": 6.7,
+          "age_recommendation": "6+"
+        },
+        {
+          "title": "Ночь в музее",
+          "original_title": "Night at the Museum",
+          "year": 2006,
+          "imdb": 6.4,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Чумовая пятница",
+          "original_title": "Freaky Friday",
+          "year": 2003,
+          "imdb": 6.3,
+          "age_recommendation": "7+"
+        },
+        {
+          "title": "Мистер Поппер и его пингвины",
+          "original_title": "Mr. Popper's Penguins",
+          "year": 2011,
+          "imdb": 6.0,
+          "age_recommendation": "6+"
+        }
+      ]
+    }
+  ]
+}

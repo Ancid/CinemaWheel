@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import movieData from './data/movies.json'
 import { categories } from './data/categories'
+import { wheelCategories } from './data/wheelCategories'
 import type { Movie } from './types'
 import FortuneWheel from './components/FortuneWheel'
 import WheelPointer from './components/WheelPointer'
@@ -36,7 +37,7 @@ export default function App() {
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const remaining = useMemo(() => movies.filter(movie => !used.includes(movie.id)), [used])
-  const availableCategories = categories.filter(category => remaining.some(movie => movie.category === category.id))
+  const availableCategories = wheelCategories.filter(category => remaining.some(movie => movie.category === category.id))
   const complete = movies.length > 0 && remaining.length === 0
   const selectedHistory = used.map(id => movies.find(movie => movie.id === id)).filter((movie): movie is Movie => !!movie)
 
@@ -64,8 +65,8 @@ export default function App() {
     const movie = options[Math.floor(Math.random() * options.length)]
     if (!movie) return
 
-    const index = categories.findIndex(item => item.id === category.id)
-    const targetAngle = (360 - index * 45) % 360
+    const index = wheelCategories.findIndex(item => item.id === category.id)
+    const targetAngle = (360 - index * 60) % 360
     const currentAngle = ((rotation % 360) + 360) % 360
     const extraRotation = (targetAngle - currentAngle + 360) % 360
 
