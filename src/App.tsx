@@ -1,7 +1,6 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import movieData from './data/movies.json'
-import { categories } from './data/categories'
 import { wheelCategories } from './data/wheelCategories'
 import type { Movie } from './types'
 import FortuneWheel from './components/FortuneWheel'
@@ -10,7 +9,7 @@ import WheelHub from './components/WheelHub'
 
 const movies = movieData as Movie[]
 const historyKey = 'christmas-movie-wheel-used-v1'
-const readUsed = () => { try { return JSON.parse(localStorage.getItem(historyKey) || '[]') as string[] } catch { return [] } }
+const readUsed = () => { try { const saved: unknown = JSON.parse(localStorage.getItem(historyKey) || '[]'); return Array.isArray(saved) ? saved.filter((id): id is string => typeof id === 'string' && movies.some(movie => movie.id === id)) : [] } catch { return [] } }
 
 function Snowfall() {
   return <div className="snowfall" aria-hidden="true">{Array.from({ length: 220 }, (_, index) => {
@@ -116,13 +115,13 @@ export default function App() {
       <AnimatePresence>{result && !spinning && <motion.aside className="result-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
         <button className="close-result" onClick={() => setResult(null)} aria-label="Закрыть карточку фильма">×</button>
         <div className="result-content">
-          <img className="result-poster" src={result.poster ?? `/posters/${result.id}.jpg`} alt={`Постер фильма «${result.title}»`} onError={event => { event.currentTarget.style.display = 'none' }} />
+          {result.poster && <img key={result.id} className="result-poster" src={result.poster} alt={`Постер фильма «${result.title}»`} onError={event => { event.currentTarget.style.display = 'none' }} />}
           <div className="result-info">
             <div className="result-kicker">ВАШ ФИЛЬМ НА СЕГОДНЯ</div>
             <h2>{result.title}</h2>
             <div className="movie-meta">{[result.year, result.ageRating, result.duration && `${result.duration} мин`, result.imdbRating && `IMDb ${result.imdbRating}`].filter(Boolean).join(' · ')}</div>
             {result.description && <p>{result.description}</p>}
-            <button className="other-button" onClick={anotherMovie} disabled={!remaining.some(movie => movie.category === result.category)}>Другой фильм из категории</button>
+            <button className="other-button" onClick={anotherMovie} disabled={!remaining.some(movie => movie.category === result.category)}>Смотрел</button>
           </div>
         </div>
       </motion.aside>}</AnimatePresence>
@@ -138,7 +137,13 @@ export default function App() {
       <motion.section className="history-modal" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }} onClick={event => event.stopPropagation()}>
         <button className="close-modal" onClick={() => setHistoryOpen(false)} aria-label="Закрыть">×</button>
         <h2>История просмотров</h2>
-        {selectedHistory.length ? <ol>{selectedHistory.map(movie => <li key={movie.id}>{movie.title} <small>{movie.year}</small></li>)}</ol> : <p>Пока ничего не выбрано.</p>}
+        {selectedHistory.length ? wheelCategories.map(category => {
+          const categoryHistory = selectedHistory.filter(movie => movie.category === category.id)
+          return categoryHistory.length ? <section className="catalog-category" key={category.id}>
+            <h3>{category.title}</h3>
+            <ol>{categoryHistory.map(movie => <li key={movie.id}>{movie.title} <small>{movie.year}</small></li>)}</ol>
+          </section> : null
+        }) : <p>Пока ничего не выбрано.</p>}
         {used.length > 0 && <button className="clear-history" onClick={reset}>Очистить историю</button>}
       </motion.section>
     </motion.div>}</AnimatePresence>
@@ -148,7 +153,7 @@ export default function App() {
         <h2>Список фильмов</h2>
         <p className="catalog-summary">Отмечено: {used.length} из {movies.length} · осталось {remaining.length}</p>
         <div className="catalog-content">
-          {categories.map(category => {
+          {wheelCategories.map(category => {
             const categoryMovies = movies.filter(movie => movie.category === category.id)
             const categoryRemaining = categoryMovies.filter(movie => !used.includes(movie.id)).length
 

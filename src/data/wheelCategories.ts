@@ -1,35 +1,10 @@
-import collection from '../../family_new_year_movie_collection.json'
 import type { CategoryId } from './categories'
 
-const wheelCategoryIds: CategoryId[] = [
-  'christmas_stories',
-  'christmas_classics',
-  'animation',
-  'fairy_tales',
-  'adventures',
-  'kind_comedies',
+export const wheelCategories: { id: CategoryId; title: string; colors: [string, string] }[] = [
+  { id: 'modern_christmas_hits', title: 'Современные хиты', colors: ['#f32b16', '#b60806'] },
+  { id: 'classic_live_action_family', title: 'Зарубежная классика', colors: ['#ffae00', '#d97500'] },
+  { id: 'animated_christmas_winter', title: 'Мультфильмы', colors: ['#00a69e', '#007071'] },
+  { id: 'soviet_fairy_tales_films', title: 'Советские фильмы', colors: ['#0879ee', '#064bb6'] },
+  { id: 'family_fantasy_adventure', title: 'Фэнтези и приключения', colors: ['#752ee0', '#4a1ba7'] },
+  { id: 'family_comedy_adventure', title: 'Семейные комедии', colors: ['#bc1683', '#7c0b59'] },
 ]
-
-const shortTitles: Record<string, string> = {
-  modern_christmas_hits: 'Современные хиты',
-  classic_live_action_family: 'Зарубежная классика',
-  animated_christmas_winter: 'Мультфильмы',
-  soviet_fairy_tales_films: 'Советские фильмы',
-  family_fantasy_adventure: 'Фэнтези и приключения',
-  family_comedy_adventure: 'Семейные комедии',
-}
-
-const colors: [string, string][] = [
-  ['#f32b16', '#b60806'],
-  ['#ffae00', '#d97500'],
-  ['#00a69e', '#007071'],
-  ['#0879ee', '#064bb6'],
-  ['#752ee0', '#4a1ba7'],
-  ['#bc1683', '#7c0b59'],
-]
-
-export const wheelCategories = collection.sections.map((section, index) => ({
-  id: wheelCategoryIds[index],
-  title: shortTitles[section.id],
-  colors: colors[index],
-}))
