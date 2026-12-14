@@ -23,32 +23,11 @@
     "poster": "/posters/boy-called-christmas.jpg"
   },
   {
-    "id": "8-bit-christmas",
-    "title": "8-битное Рождество",
-    "year": 2021,
-    "category": "modern_christmas_hits",
-    "poster": "/posters/8-bit-christmas.jpg"
-  },
-  {
     "id": "journey-to-bethlehem",
     "title": "Путешествие в Вифлеем",
     "year": 2023,
     "category": "modern_christmas_hits",
     "poster": "/posters/journey-to-bethlehem.jpg"
-  },
-  {
-    "id": "christmas-wish-2011",
-    "title": "Рождественское желание",
-    "year": 2011,
-    "category": "modern_christmas_hits",
-    "poster": "/posters/christmas-wish-2011.jpg"
-  },
-  {
-    "id": "christmas-joy",
-    "title": "Рождество с Джой",
-    "year": 2018,
-    "category": "modern_christmas_hits",
-    "poster": "/posters/christmas-joy.jpg"
   },
   {
     "id": "santa-and-co",
@@ -66,11 +45,11 @@
     "poster": "/posters/get-santa.jpg"
   },
   {
-    "id": "christmas-at-the-palace",
-    "title": "Рождество в замке",
-    "year": 2018,
+    "id": "baba-yaga-saves-new-year",
+    "title": "Баба Яга спасает Новый год",
+    "year": 2024,
     "category": "modern_christmas_hits",
-    "poster": "/posters/christmas-at-the-palace.jpg"
+    "poster": "/posters/baba-yaga-saves-new-year.jpg"
   },
   {
     "id": "noelle",
@@ -110,13 +89,6 @@
     "year": 2007,
     "category": "classic_live_action_family",
     "poster": "/posters/christmas-story-2007.jpg"
-  },
-  {
-    "id": "christmas-box",
-    "title": "Рождественская шкатулка",
-    "year": 1995,
-    "category": "classic_live_action_family",
-    "poster": "/posters/christmas-box.jpg"
   },
   {
     "id": "home-alone-2",
@@ -455,6 +427,20 @@
     "poster": "/posters/school-of-magical-animals.jpg"
   },
   {
+    "id": "wizard-of-oz-yellow-brick-road",
+    "title": "Волшебник Изумрудного города. Дорога из жёлтого кирпича",
+    "year": 2025,
+    "category": "family_fantasy_adventure",
+    "poster": "/posters/wizard-of-oz-yellow-brick-road.jpg"
+  },
+  {
+    "id": "by-the-pikes-wish-2023",
+    "title": "По щучьему велению",
+    "year": 2023,
+    "category": "family_fantasy_adventure",
+    "poster": "/posters/by-the-pikes-wish-2023.jpg"
+  },
+  {
     "id": "harry-potter",
     "title": "Гарри Поттер (любая часть, 2001–2011)",
     "year": 2001,
@@ -558,6 +544,13 @@
     "year": 2010,
     "category": "family_fantasy_adventure",
     "poster": "/posters/nanny-mcphee-returns.jpg"
+  },
+  {
+    "id": "my-dad-is-not-a-gift",
+    "title": "Мой папа не подарок",
+    "year": 2021,
+    "category": "family_comedy_adventure",
+    "poster": "/posters/my-dad-is-not-a-gift.jpg"
   },
   {
     "id": "paddington-2",
