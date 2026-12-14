@@ -1,0 +1,498 @@
+[
+  {
+    "id": "klaus",
+    "title": "Клаус (Klaus)",
+    "year": 2019,
+    "category": "animation",
+    "imdbRating": 8.2,
+    "poster": "/posters/klaus.jpg"
+  },
+  {
+    "id": "a-christmas-carol-2009",
+    "title": "Рождественская история (A Christmas Carol)",
+    "year": 2009,
+    "category": "animation",
+    "imdbRating": 6.8,
+    "poster": "/posters/a-christmas-carol-2009.jpg"
+  },
+  {
+    "id": "polar-express",
+    "title": "Полярный экспресс",
+    "year": 2004,
+    "category": "animation",
+    "imdbRating": 6.6,
+    "poster": "/posters/polar-express.jpg"
+  },
+  {
+    "id": "grinch-2018",
+    "title": "Гринч (The Grinch)",
+    "year": 2018,
+    "category": "animation",
+    "imdbRating": 6.4,
+    "poster": "/posters/grinch-2018.jpg"
+  },
+  {
+    "id": "arthur-christmas",
+    "title": "Артур спасает Рождество",
+    "year": 2011,
+    "category": "animation",
+    "imdbRating": 7.1,
+    "poster": "/posters/arthur-christmas.jpg"
+  },
+  {
+    "id": "that-christmas",
+    "title": "То самое Рождество (That Christmas)",
+    "year": 2024,
+    "category": "animation",
+    "imdbRating": 6.8,
+    "poster": "/posters/that-christmas.jpg"
+  },
+  {
+    "id": "christmas-chronicles-2",
+    "title": "Рождественские хроники: Часть вторая",
+    "year": 2020,
+    "category": "animation",
+    "imdbRating": 6,
+    "poster": "/posters/christmas-chronicles-2.jpg"
+  },
+  {
+    "id": "madagascar-christmas",
+    "title": "Рождественский Мадагаскар",
+    "year": 2009,
+    "category": "animation",
+    "imdbRating": 6.6,
+    "poster": "/posters/madagascar-christmas.jpg"
+  },
+  {
+    "id": "prep-and-landing",
+    "title": "Секретная служба Санта-Клауса (Prep & Landing)",
+    "year": 2009,
+    "category": "animation",
+    "imdbRating": 7.7,
+    "poster": "/posters/prep-and-landing.jpg"
+  },
+  {
+    "id": "robin-robin",
+    "title": "Робин Робин (Robin Robin)",
+    "year": 2021,
+    "category": "animation",
+    "imdbRating": 7,
+    "poster": "/posters/robin-robin.jpg"
+  },
+  {
+    "id": "the-santa-clause",
+    "title": "Санта-Клаус",
+    "year": 1994,
+    "category": "christmas_stories",
+    "imdbRating": 6.6,
+    "poster": "/posters/the-santa-clause.jpg"
+  },
+  {
+    "id": "the-santa-clause-2",
+    "title": "Санта-Клаус 2",
+    "year": 2002,
+    "category": "christmas_stories",
+    "imdbRating": 5.7,
+    "poster": "/posters/the-santa-clause-2.jpg"
+  },
+  {
+    "id": "christmas-chronicles",
+    "title": "Рождественские хроники",
+    "year": 2018,
+    "category": "christmas_stories",
+    "imdbRating": 7,
+    "poster": "/posters/christmas-chronicles.jpg"
+  },
+  {
+    "id": "boy-called-christmas",
+    "title": "Мальчик по имени Рождество",
+    "year": 2021,
+    "category": "christmas_stories",
+    "imdbRating": 6.7,
+    "poster": "/posters/boy-called-christmas.jpg"
+  },
+  {
+    "id": "elf",
+    "title": "Эльф",
+    "year": 2003,
+    "category": "christmas_stories",
+    "imdbRating": 7.1,
+    "poster": "/posters/elf.jpg"
+  },
+  {
+    "id": "santa-and-co",
+    "title": "Санта и компания",
+    "year": 2017,
+    "category": "christmas_stories",
+    "imdbRating": 6.3,
+    "poster": "/posters/santa-and-co.jpg"
+  },
+  {
+    "id": "noelle",
+    "title": "Ноэль",
+    "year": 2019,
+    "category": "christmas_stories",
+    "imdbRating": 6.3,
+    "poster": "/posters/noelle.jpg"
+  },
+  {
+    "id": "saving-santa",
+    "title": "Спасти Санту (Saving Santa)",
+    "year": 2013,
+    "category": "christmas_stories",
+    "imdbRating": 5.4,
+    "poster": "/posters/saving-santa.jpg"
+  },
+  {
+    "id": "home-alone",
+    "title": "Один дома",
+    "year": 1990,
+    "category": "kind_comedies",
+    "imdbRating": 7.8,
+    "poster": "/posters/home-alone.jpg"
+  },
+  {
+    "id": "home-alone-2",
+    "title": "Один дома 2",
+    "year": 1992,
+    "category": "kind_comedies",
+    "imdbRating": 6.9,
+    "poster": "/posters/home-alone-2.jpg"
+  },
+  {
+    "id": "grinch-2000",
+    "title": "Гринч — похититель Рождества",
+    "year": 2000,
+    "category": "kind_comedies",
+    "imdbRating": 6.4,
+    "poster": "/posters/grinch-2000.jpg"
+  },
+  {
+    "id": "muppet-christmas-carol",
+    "title": "Маппеты: Рождественская история",
+    "year": 1992,
+    "category": "kind_comedies",
+    "imdbRating": 7.8,
+    "poster": "/posters/muppet-christmas-carol.jpg"
+  },
+  {
+    "id": "christmas-story-1983",
+    "title": "Рождественская история (A Christmas Story)",
+    "year": 1983,
+    "category": "kind_comedies",
+    "imdbRating": 7.9,
+    "poster": "/posters/christmas-story-1983.jpg"
+  },
+  {
+    "id": "jingle-all-the-way",
+    "title": "Джингл всё дорогу",
+    "year": 1996,
+    "category": "kind_comedies",
+    "imdbRating": 5.7,
+    "poster": "/posters/jingle-all-the-way.jpg"
+  },
+  {
+    "id": "christmas-with-kranks",
+    "title": "Рождество с неудачниками",
+    "year": 2004,
+    "category": "kind_comedies",
+    "imdbRating": 5.5,
+    "poster": "/posters/christmas-with-kranks.jpg"
+  },
+  {
+    "id": "last-christmas",
+    "title": "Рождество на двоих",
+    "year": 2019,
+    "category": "kind_comedies",
+    "imdbRating": 6.5,
+    "poster": "/posters/last-christmas.jpg"
+  },
+  {
+    "id": "rise-of-the-guardians",
+    "title": "Хранители снов",
+    "year": 2012,
+    "category": "fairy_tales",
+    "imdbRating": 7.2,
+    "poster": "/posters/rise-of-the-guardians.jpg"
+  },
+  {
+    "id": "nutcracker-four-realms",
+    "title": "Щелкунчик и четыре королевства",
+    "year": 2018,
+    "category": "fairy_tales",
+    "imdbRating": 5.6,
+    "poster": "/posters/nutcracker-four-realms.jpg"
+  },
+  {
+    "id": "nutcracker-prince",
+    "title": "Щелкунчик (The Nutcracker Prince)",
+    "year": 1990,
+    "category": "fairy_tales",
+    "imdbRating": 6.9,
+    "poster": "/posters/nutcracker-prince.jpg"
+  },
+  {
+    "id": "christmas-star-1986",
+    "title": "Рождественская звезда (The Christmas Star)",
+    "year": 1986,
+    "category": "fairy_tales",
+    "imdbRating": 6.1,
+    "poster": "/posters/christmas-star-1986.jpg"
+  },
+  {
+    "id": "snow-queen-1957",
+    "title": "Снежная королева",
+    "year": 1957,
+    "category": "fairy_tales",
+    "imdbRating": 7.5,
+    "poster": "/posters/snow-queen-1957.jpg"
+  },
+  {
+    "id": "twelve-months-1956",
+    "title": "Двенадцать месяцев",
+    "year": 1956,
+    "category": "fairy_tales",
+    "imdbRating": 7.5,
+    "poster": "/posters/twelve-months-1956.jpg"
+  },
+  {
+    "id": "morozko",
+    "title": "Морозко",
+    "year": 1964,
+    "category": "fairy_tales",
+    "imdbRating": 6.4,
+    "poster": "/posters/morozko.jpg"
+  },
+  {
+    "id": "snow-tale-1959",
+    "title": "Снежная сказка",
+    "year": 1959,
+    "category": "fairy_tales",
+    "imdbRating": 7,
+    "poster": "/posters/snow-tale-1959.jpg"
+  },
+  {
+    "id": "its-a-wonderful-life",
+    "title": "Эта замечательная жизнь",
+    "year": 1946,
+    "category": "christmas_stories",
+    "imdbRating": 8.6,
+    "poster": "/posters/its-a-wonderful-life.jpg"
+  },
+  {
+    "id": "miracle-34th-1947",
+    "title": "Чудо на 34-й улице",
+    "year": 1947,
+    "category": "christmas_stories",
+    "imdbRating": 7.9,
+    "poster": "/posters/miracle-34th-1947.jpg"
+  },
+  {
+    "id": "miracle-34th-1994",
+    "title": "Чудо на 34-й улице",
+    "year": 1994,
+    "category": "christmas_stories",
+    "imdbRating": 6.6,
+    "poster": "/posters/miracle-34th-1994.jpg"
+  },
+  {
+    "id": "scrooge-1970",
+    "title": "Рождественская история (Scrooge)",
+    "year": 1970,
+    "category": "christmas_stories",
+    "imdbRating": 7.5,
+    "poster": "/posters/scrooge-1970.jpg"
+  },
+  {
+    "id": "charlie-brown-christmas",
+    "title": "Рождество Чарли Брауна",
+    "year": 1965,
+    "category": "animation",
+    "imdbRating": 8.3,
+    "poster": "/posters/charlie-brown-christmas.jpg"
+  },
+  {
+    "id": "rudolph-red-nosed-reindeer",
+    "title": "Рудольф — красноносый олень",
+    "year": 1964,
+    "category": "animation",
+    "imdbRating": 8,
+    "poster": "/posters/rudolph-red-nosed-reindeer.jpg"
+  },
+  {
+    "id": "snow-dogs",
+    "title": "Снежные псы",
+    "year": 2002,
+    "category": "adventures",
+    "imdbRating": 5.2,
+    "poster": "/posters/snow-dogs.jpg"
+  },
+  {
+    "id": "ice-age",
+    "title": "Ледниковый период",
+    "year": 2002,
+    "category": "adventures",
+    "imdbRating": 7.5,
+    "poster": "/posters/ice-age.jpg"
+  },
+  {
+    "id": "ice-age-2",
+    "title": "Ледниковый период 2",
+    "year": 2006,
+    "category": "adventures",
+    "imdbRating": 6.8,
+    "poster": "/posters/ice-age-2.jpg"
+  },
+  {
+    "id": "chronicles-of-narnia",
+    "title": "Хроники Нарнии: Лев, колдунья и платяной шкаф",
+    "year": 2005,
+    "category": "adventures",
+    "imdbRating": 6.9,
+    "poster": "/posters/chronicles-of-narnia.jpg"
+  },
+  {
+    "id": "eight-below",
+    "title": "Белый плен",
+    "year": 2006,
+    "category": "adventures",
+    "imdbRating": 7.3,
+    "poster": "/posters/eight-below.jpg"
+  },
+  {
+    "id": "g-force",
+    "title": "Миссия Дарвина",
+    "year": 2009,
+    "category": "adventures",
+    "imdbRating": 5.7,
+    "poster": "/posters/g-force.jpg"
+  },
+  {
+    "id": "paddington-peru",
+    "title": "Приключения Паддингтона в Перу",
+    "year": 2024,
+    "category": "adventures",
+    "imdbRating": 6.7,
+    "poster": "/posters/paddington-peru.jpg"
+  },
+  {
+    "id": "little-witch-2018",
+    "title": "Маленькая ведьма",
+    "year": 2018,
+    "category": "adventures",
+    "imdbRating": 6.2,
+    "poster": "/posters/little-witch-2018.jpg"
+  },
+  {
+    "id": "ice-princess",
+    "title": "Ледяная принцесса",
+    "year": 2005,
+    "category": "adventures",
+    "imdbRating": 6,
+    "poster": "/posters/ice-princess.jpg"
+  },
+  {
+    "id": "snow-fight",
+    "title": "Снежная битва",
+    "year": 2015,
+    "category": "adventures",
+    "imdbRating": 5.3,
+    "poster": "/posters/snow-fight.jpg"
+  },
+  {
+    "id": "new-year-adventures-masha-vitya",
+    "title": "Новогодние приключения Маши и Вити",
+    "year": 1975,
+    "category": "christmas_classics",
+    "imdbRating": 6.9,
+    "poster": "/posters/new-year-adventures-masha-vitya.jpeg"
+  },
+  {
+    "id": "charodei",
+    "title": "Чародеи",
+    "year": 1982,
+    "category": "christmas_classics",
+    "imdbRating": 7.1,
+    "poster": "/posters/charodei.jpg"
+  },
+  {
+    "id": "snowman-postman",
+    "title": "Снеговик-почтовик",
+    "year": 1955,
+    "category": "christmas_classics",
+    "imdbRating": 7.4,
+    "poster": "/posters/snowman-postman.webp"
+  },
+  {
+    "id": "when-christmas-trees-are-lit",
+    "title": "Когда зажигаются ёлки",
+    "year": 1950,
+    "category": "christmas_classics",
+    "imdbRating": 7.3,
+    "poster": "/posters/when-christmas-trees-are-lit.jpg"
+  },
+  {
+    "id": "nutcracker-1973",
+    "title": "Щелкунчик",
+    "year": 1973,
+    "category": "christmas_classics",
+    "imdbRating": 7.5,
+    "poster": "/posters/nutcracker-1973.jpg"
+  },
+  {
+    "id": "new-years-eve-1948",
+    "title": "Новогодняя ночь",
+    "year": 1948,
+    "category": "christmas_classics",
+    "imdbRating": 7,
+    "poster": "/posters/new-years-eve-1948.jpg"
+  },
+  {
+    "id": "carnival-night",
+    "title": "Карнавальная ночь",
+    "year": 1956,
+    "category": "christmas_classics",
+    "imdbRating": 7.4,
+    "poster": "/posters/carnival-night.jpg"
+  },
+  {
+    "id": "the-snowman-1982",
+    "title": "Снеговик (The Snowman)",
+    "year": 1982,
+    "category": "animation",
+    "imdbRating": 8.2,
+    "poster": "/posters/the-snowman-1982.jpg"
+  },
+  {
+    "id": "frosty-snowman",
+    "title": "Фрости — снежный человек",
+    "year": 1969,
+    "category": "animation",
+    "imdbRating": 7.3,
+    "poster": "/posters/frosty-snowman.jpg"
+  },
+  {
+    "id": "mickey-once-upon-christmas",
+    "title": "Микки: Однажды под Рождество",
+    "year": 1999,
+    "category": "animation",
+    "imdbRating": 7,
+    "poster": "/posters/mickey-once-upon-christmas.jpg"
+  },
+  {
+    "id": "shaun-sheep-christmas-flight",
+    "title": "Шон-баран: Рождественский полёт",
+    "year": 2021,
+    "category": "animation",
+    "imdbRating": 7.3,
+    "poster": "/posters/shaun-sheep-christmas-flight.jpg"
+  },
+  {
+    "id": "olaf-frozen-adventure",
+    "title": "Олаф и холодное приключение",
+    "year": 2017,
+    "category": "animation",
+    "imdbRating": 5.7,
+    "poster": "/posters/olaf-frozen-adventure.jpg"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  { "id": "demo-classics", "title": "Демо-фильм: Новогодняя классика", "year": 2024, "category": "christmas_classics", "ageRating": "0+", "duration": 90, "description": "Тестовая карточка для проверки колеса. Замените её фильмом из вашей семейной подборки." },
+  { "id": "demo-comedy", "title": "Демо-фильм: Добрая комедия", "year": 2024, "category": "kind_comedies", "ageRating": "0+", "duration": 90 },
+  { "id": "demo-family", "title": "Демо-фильм: Для всей семьи", "year": 2024, "category": "whole_family", "ageRating": "0+", "duration": 90 },
+  { "id": "demo-fantasy", "title": "Демо-фильм: Сказки и фэнтези", "year": 2024, "category": "fairy_tales", "ageRating": "0+", "duration": 90 },
+  { "id": "demo-adventure", "title": "Демо-фильм: Приключения", "year": 2024, "category": "adventures", "ageRating": "0+", "duration": 90 },
+  { "id": "demo-stories", "title": "Демо-фильм: Рождественская история", "year": 2024, "category": "christmas_stories", "ageRating": "0+", "duration": 90 },
+  { "id": "demo-animation", "title": "Демо-фильм: Мультфильм", "year": 2024, "category": "animation", "ageRating": "0+", "duration": 90 },
+  { "id": "demo-modern", "title": "Демо-фильм: Современный хит", "year": 2024, "category": "modern_hits", "ageRating": "0+", "duration": 90 }
+]
