@@ -75,6 +75,7 @@ export default function FortuneWheel({ cinema, rotation, spinning, onAnimationCo
           <stop offset="100%" stopColor={category.colors[1]} />
         </radialGradient>)}
         <clipPath id="wheel-sector-clip"><path d={path} /></clipPath>
+        <path id="wheel-title-arc-mobile" d={titleArcPath(228, 28)} />
         {cinema ? CINEMA_TITLE_RADII.map((radius, index) =>
           <path id={`cinema-title-arc-${index}`} key={radius} d={titleArcPath(radius, 28)} />
         ) : wheelCategories.map(category => <path id={`wheel-title-arc-${category.id}`} key={category.id} d={titleArcPath(235, 25)} />)}
@@ -86,7 +87,7 @@ export default function FortuneWheel({ cinema, rotation, spinning, onAnimationCo
           {'artwork' in category ? <>
             <path d={path} fill={`url(#wheel-sector-${category.id})`} />
             <image href={`/cinema/${category.artwork}.webp`} x={WHEEL_CENTER.x - 62} y="115" width="124" height="112" />
-            <text textAnchor="middle" className="fortune-sector-label" style={{ fontSize: category.fontSize }}>
+            <text textAnchor="middle" className="fortune-sector-label fortune-sector-label-full" style={{ fontSize: category.fontSize }}>
               {category.lines.map((line, lineIndex) => <textPath
                 key={line}
                 href={`#cinema-title-arc-${lineIndex}`}
@@ -101,10 +102,13 @@ export default function FortuneWheel({ cinema, rotation, spinning, onAnimationCo
               </g>
               <path d={path} fill={`url(#wheel-sector-${category.id})`} opacity=".18" />
             </g>
-            <text textAnchor="middle" className="fortune-sector-label">
+            <text textAnchor="middle" className="fortune-sector-label fortune-sector-label-full">
               <textPath href={`#wheel-title-arc-${category.id}`} startOffset="50%">{category.title}</textPath>
             </text>
           </>}
+          <text textAnchor="middle" className="fortune-sector-label fortune-sector-label-mobile">
+            <textPath href="#wheel-title-arc-mobile" startOffset="50%">{category.mobileTitle}</textPath>
+          </text>
         </g>
       })}
 

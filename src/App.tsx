@@ -166,7 +166,9 @@ function MovieWheel({ edition, onEditionChange }: { edition: Edition; onEditionC
         <h1><img src="/cinema/marquee.webp" alt="Киномания" /></h1>
         <p><span aria-hidden="true">★</span> Подборка фильмов для уютных вечеров <span aria-hidden="true">★</span></p>
       </header> : <>
-        <div className="wheel-layout-header" aria-hidden="true" />
+        <header className="wheel-layout-header family-marquee">
+          <h1>Новогоднее кино-колесо</h1>
+        </header>
         <img className="artwork" src="/family-backdrop.webp" alt="Новогодняя иллюстрация с Дедом Морозом, Снегурочкой и эльфами" />
         <Snowfall />
       </>}
@@ -176,18 +178,25 @@ function MovieWheel({ edition, onEditionChange }: { edition: Edition; onEditionC
         <WheelHub cinema={cinema} />
         <WheelPointer cinema={cinema} />
       </section>
-      <button className="spin-button" onClick={spin} disabled={busy || complete || movies.length === 0} aria-label="Крутить колесо">
-        {cinema && <svg className="spin-lights" viewBox="0 0 440 84" preserveAspectRatio="none" aria-hidden="true">
-          <rect x="7" y="7" width="426" height="70" rx="35" pathLength="64" />
-        </svg>}
-        {cinema ? <svg className="cinema-play" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 3.8A1.5 1.5 0 0 1 6.3 2.5l15 8.2a1.5 1.5 0 0 1 0 2.6l-15 8.2A1.5 1.5 0 0 1 4 20.2Z" fill="currentColor" />
-        </svg> : <span className="button-play" aria-hidden="true">▶</span>}
-        {cinema
-          ? spinning ? 'Крутим колесо…' : 'Крутить колесо'
-          : spinning ? 'КРУТИМ КОЛЕСО…' : 'КРУТИТЬ КОЛЕСО'}
-      </button>
-      <div className="wheel-footer status">{spinning ? 'Колесо выбирает фильм…' : movies.length ? `Осталось фильмов: ${remaining.length}` : 'Добавьте фильмы в каталог'}</div>
+      <div className="wheel-controls">
+        <button className="spin-button" onClick={spin} disabled={busy || complete || movies.length === 0} aria-label="Крутить колесо">
+          {cinema && <svg className="spin-lights" viewBox="0 0 440 84" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="7" y="7" width="426" height="70" rx="35" pathLength="64" />
+          </svg>}
+          {cinema ? <svg className="cinema-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 3.8A1.5 1.5 0 0 1 6.3 2.5l15 8.2a1.5 1.5 0 0 1 0 2.6l-15 8.2A1.5 1.5 0 0 1 4 20.2Z" fill="currentColor" />
+          </svg> : <span className="button-play" aria-hidden="true">▶</span>}
+          {cinema
+            ? spinning ? 'Крутим колесо…' : 'Крутить колесо'
+            : spinning ? 'КРУТИМ КОЛЕСО…' : 'КРУТИТЬ КОЛЕСО'}
+        </button>
+        <div className="wheel-footer status" role="status">{spinning ? 'Колесо выбирает фильм…' : movies.length ? `Осталось фильмов: ${remaining.length}` : 'Добавьте фильмы в каталог'}</div>
+        <div className="toolbar">
+          <button disabled={busy} onClick={() => setHistoryOpen(true)}>История <span>{used.length}</span></button>
+          <button disabled={busy} onClick={() => setCatalogOpen(true)}>Фильмы <span>{remaining.length}</span></button>
+          <button className="toolbar-reset" disabled={busy || !canReset} onClick={reset}>Сбросить</button>
+        </div>
+      </div>
       {selection && result && <ResultReveal
         key={rotation}
         status={spinning ? 'idle' : selection.stage === 'revealing' ? 'playing' : 'completed'}
@@ -221,11 +230,6 @@ function MovieWheel({ edition, onEditionChange }: { edition: Edition; onEditionC
       {complete && !selection && <div className="completion"><h2>{cinema ? 'Нет доступных фильмов' : 'Все фильмы просмотрены!'}</h2><button onClick={reset}>Начать сначала</button></div>}
       {notice && <div className="notice">{notice}</div>}
     </div>
-    <div className="toolbar">
-      <button disabled={busy} onClick={() => setHistoryOpen(true)}>История <span>{used.length}</span></button>
-      <button disabled={busy} onClick={() => setCatalogOpen(true)}>Фильмы <span>{remaining.length}</span></button>
-      <button disabled={busy || !canReset} onClick={reset}>Сбросить</button>
-    </div>
     <AnimatePresence>{historyOpen && <motion.div className="modal-backdrop history-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHistoryOpen(false)}>
       <motion.section className="history-modal" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }} onClick={event => event.stopPropagation()}>
         <button className="close-modal" onClick={() => setHistoryOpen(false)} aria-label="Закрыть">×</button>
@@ -244,7 +248,7 @@ function MovieWheel({ edition, onEditionChange }: { edition: Edition; onEditionC
         {canReset && <button className="clear-history" onClick={reset}>Очистить историю</button>}
       </motion.section>
     </motion.div>}</AnimatePresence>
-    <AnimatePresence>{catalogOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCatalogOpen(false)}>
+    <AnimatePresence>{catalogOpen && <motion.div className="modal-backdrop catalog-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCatalogOpen(false)}>
       <motion.section className="history-modal catalog-modal" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }} onClick={event => event.stopPropagation()}>
         <button className="close-modal" onClick={() => setCatalogOpen(false)} aria-label="Закрыть список фильмов">×</button>
         <h2>Список фильмов</h2>
