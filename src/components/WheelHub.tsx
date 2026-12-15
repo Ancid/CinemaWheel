@@ -1,6 +1,10 @@
 import { WHEEL_CENTER } from '../data/wheelGeometry'
 
-export default function WheelHub() {
+export default function WheelHub({ cinema }: { cinema: boolean }) {
+  if (cinema) return <svg className="wheel-center-overlay cinema-wheel-hub" viewBox="0 0 600 600" aria-hidden="true">
+    <image href="/cinema/hub.webp" x={WHEEL_CENTER.x - 53} y={WHEEL_CENTER.y - 53} width="106" height="106" />
+  </svg>
+
   const cameraScale = 0.78
   const cameraSourceCenter = { x: 837, y: 467 }
 

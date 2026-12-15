@@ -1,0 +1,107 @@
+.cinema-result-dialog {
+  width: var(--result-width);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+.cinema-result-dialog::backdrop {
+  background: #1d090ec2;
+  animation: cinema-dim 350ms ease-out both;
+}
+
+.cinema-result-dialog[data-revealing] { animation: cinema-reveal 2s linear both }
+.cinema-result-panel { position: relative; }
+.cinema-result-dialog[data-revealing] .result-card { animation: cinema-card-shadow 500ms 600ms both }
+
+.velvet-curtain {
+  position: absolute;
+  inset: -9% -14%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.velvet-leaf {
+  position: absolute;
+  inset-block: 0;
+  width: calc(50% + 1px);
+  overflow: hidden;
+  background: var(--cinema-wine);
+  mask-image:
+    linear-gradient(var(--velvet-fade-direction), transparent, black 16%),
+    linear-gradient(to bottom, transparent, black 5.5%, black 94.5%, transparent);
+  mask-composite: intersect;
+  animation:
+    velvet-part 1400ms 600ms cubic-bezier(.42, 0, .28, 1) both,
+    velvet-fade 750ms 1250ms ease-in both;
+}
+
+.velvet-leaf-left {
+  left: 0;
+  --velvet-fade-direction: to right;
+  --open-at: -115%;
+  --open-end: -128%;
+  --edge-rest: polygon(2% 2%, 100% 0, 100% 25%, 100% 50%, 100% 75%, 100% 100%, 1% 98%, 4% 80%, 0 60%, 3% 42%, 0 20%);
+  --edge-open: polygon(2% 2%, 93% 0, 99% 25%, 95% 50%, 100% 75%, 94% 100%, 1% 98%, 4% 80%, 0 60%, 3% 42%, 0 20%);
+}
+
+.velvet-leaf-right {
+  right: 0;
+  --velvet-fade-direction: to left;
+  --open-at: 115%;
+  --open-end: 128%;
+  --edge-rest: polygon(98% 2%, 0 0, 0 25%, 0 50%, 0 75%, 0 100%, 99% 98%, 96% 81%, 100% 63%, 97% 45%, 100% 22%);
+  --edge-open: polygon(98% 2%, 6% 0, 0 25%, 4% 50%, 1% 75%, 7% 100%, 99% 98%, 96% 81%, 100% 63%, 97% 45%, 100% 22%);
+}
+
+.velvet-leaf img {
+  position: absolute;
+  top: 0;
+  width: calc(200% - 2px);
+  height: 100%;
+  object-fit: cover;
+}
+
+.velvet-leaf-left img { left: 0 }
+.velvet-leaf-right img { right: 0 }
+
+@keyframes cinema-dim {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@keyframes cinema-reveal {
+  from { opacity: 0; transform: scale(.94) }
+  17.5%, to { opacity: 1; transform: scale(1) }
+}
+
+@keyframes velvet-part {
+  from { transform: translateX(0); clip-path: var(--edge-rest) }
+  82.1429% { transform: translateX(var(--open-at)); clip-path: var(--edge-open) }
+  to { transform: translateX(var(--open-end)); clip-path: var(--edge-open) }
+}
+
+@keyframes velvet-fade {
+  from { opacity: 1 }
+  to { opacity: 0 }
+}
+
+@keyframes cinema-card-shadow {
+  from { box-shadow: none }
+}
+
+@keyframes cinema-reveal-reduced {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velvet-curtain { display: none }
+  .cinema-result-dialog[data-revealing] { animation: cinema-reveal-reduced 120ms ease-out both }
+  .cinema-result-dialog[data-revealing] .result-card { animation: none }
+  .cinema-result-dialog::backdrop { animation-duration: 120ms }
+}

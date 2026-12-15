@@ -1,15 +1,34 @@
 import { useMemo, useState, type CSSProperties } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import movieData from './data/movies.json'
-import { wheelCategories } from './data/wheelCategories'
+import { wheelCategories as familyCategories } from './data/wheelCategories'
+import { cinemaCategories } from './data/cinema'
+import cinemaMovieData from './data/cinema-movies.json'
+import { clearHistory, editionKey, emptyHistory, readHistory, saveHistory, type Edition, type FilmHistory } from './data/history'
+import './cinema.css'
 import type { Movie } from './types'
 import FortuneWheel from './components/FortuneWheel'
+import GiftRevealAnimation from './components/GiftRevealAnimation'
+import CurtainRevealAnimation from './components/CurtainRevealAnimation'
 import WheelPointer from './components/WheelPointer'
 import WheelHub from './components/WheelHub'
 
-const movies = movieData as Movie[]
-const historyKey = 'christmas-movie-wheel-used-v1'
-const readUsed = () => { try { const saved: unknown = JSON.parse(localStorage.getItem(historyKey) || '[]'); return Array.isArray(saved) ? saved.filter((id): id is string => typeof id === 'string' && movies.some(movie => movie.id === id)) : [] } catch { return [] } }
+const familyMovies = movieData as Movie[]
+const cinemaMovies = cinemaMovieData as Movie[]
+
+function releaseYears(movie: Movie) {
+  return movie.endYear ? `${movie.year}–${movie.endYear}` : movie.year
+}
+
+function imdbLabel(movie: Movie, showDecimal = false) {
+  if (movie.imdbRating === undefined) return
+  const score = showDecimal ? movie.imdbRating.toFixed(1) : movie.imdbRating
+  return movie.imdbRatingMax === undefined
+    ? `IMDb ${score}`
+    : `IMDb ${score}–${movie.imdbRatingMax.toFixed(1)}`
+}
+
+type Selection = { movie: Movie; stage: 'spinning' | 'revealing' | 'ready' }
 
 function Snowfall() {
   return <div className="snowfall" aria-hidden="true">{Array.from({ length: 220 }, (_, index) => {
@@ -27,38 +46,61 @@ function Snowfall() {
 }
 
 export default function App() {
-  const [used, setUsed] = useState(readUsed)
+  const [edition, setEdition] = useState<Edition>(() => localStorage.getItem(editionKey) === 'cinema' ? 'cinema' : 'family')
+
+  function changeEdition(next: Edition) {
+    localStorage.setItem(editionKey, next)
+    setEdition(next)
+  }
+
+  return <MovieWheel key={edition} edition={edition} onEditionChange={changeEdition} />
+}
+
+function MovieWheel({ edition, onEditionChange }: { edition: Edition; onEditionChange: (edition: Edition) => void }) {
+  const cinema = edition === 'cinema'
+  const ResultReveal = cinema ? CurtainRevealAnimation : GiftRevealAnimation
+  const movies = cinema ? cinemaMovies : familyMovies
+  const wheelCategories = cinema ? cinemaCategories : familyCategories
+  const [history, setHistory] = useState(() => readHistory(edition, movies))
+  const used = history.drawn
   const [rotation, setRotation] = useState(0)
-  const [spinning, setSpinning] = useState(false)
-  const [pendingMovie, setPendingMovie] = useState<Movie | null>(null)
-  const [result, setResult] = useState<Movie | null>(null)
+  const [selection, setSelection] = useState<Selection | null>(null)
+  const spinning = selection?.stage === 'spinning'
+  const busy = spinning || selection?.stage === 'revealing'
+  const result = selection?.movie
   const [historyOpen, setHistoryOpen] = useState(false)
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [notice, setNotice] = useState('')
-  const remaining = useMemo(() => movies.filter(movie => !used.includes(movie.id)), [used])
+  const remaining = useMemo(() => movies.filter(({ id }) =>
+    !history.watched.includes(id) && !history.excluded.includes(id) && (!history.avoidRepeats || !used.includes(id))
+  ), [history, movies, used])
+  const alternatives = remaining.filter(movie => movie.category === result?.category && movie.id !== result.id)
   const availableCategories = wheelCategories.filter(category => remaining.some(movie => movie.category === category.id))
+  const markedIds = cinema ? history.watched : used
+  const canReset = used.length > 0 || history.watched.length > 0 || history.excluded.length > 0 || !history.avoidRepeats
   const complete = movies.length > 0 && remaining.length === 0
   const selectedHistory = used.map(id => movies.find(movie => movie.id === id)).filter((movie): movie is Movie => !!movie)
+  const resultCategory = wheelCategories.find(category => category.id === result?.category)
+  const resultImdb = result && imdbLabel(result, cinema)
 
-  function remember(movie: Movie) {
-    const next = [...used, movie.id]
-    localStorage.setItem(historyKey, JSON.stringify(next))
-    setUsed(next)
-    setResult(movie)
+  function updateHistory(next: FilmHistory) {
+    saveHistory(edition, next)
+    setHistory(next)
   }
 
-  function toggleWatched(movieId: string) {
-    const next = used.includes(movieId)
-      ? used.filter(id => id !== movieId)
-      : [...used, movieId]
-    localStorage.setItem(historyKey, JSON.stringify(next))
-    setUsed(next)
+  function remember(movie: Movie) {
+    if (!used.includes(movie.id)) updateHistory({ ...history, drawn: [...used, movie.id] })
+  }
+
+  function toggleFilmStatus(movieId: string) {
+    const field = cinema ? 'watched' : 'drawn'
+    const next = markedIds.includes(movieId) ? markedIds.filter(id => id !== movieId) : [...markedIds, movieId]
+    updateHistory({ ...history, [field]: next })
   }
 
   function spin() {
-    if (spinning || !availableCategories.length) return
+    if (busy || !availableCategories.length) return
     setNotice('')
-    setResult(null)
     const category = availableCategories[Math.floor(Math.random() * availableCategories.length)]
     const options = remaining.filter(movie => movie.category === category.id)
     const movie = options[Math.floor(Math.random() * options.length)]
@@ -69,99 +111,154 @@ export default function App() {
     const currentAngle = ((rotation % 360) + 360) % 360
     const extraRotation = (targetAngle - currentAngle + 360) % 360
 
-    setPendingMovie(movie)
-    setSpinning(true)
+    setSelection({ movie, stage: 'spinning' })
     setRotation(rotation + 5 * 360 + extraRotation)
   }
 
   function finishSpin() {
-    if (!pendingMovie) return
-    remember(pendingMovie)
-    setPendingMovie(null)
-    setSpinning(false)
+    if (!selection || selection.stage !== 'spinning') return
+    remember(selection.movie)
+    setSelection({ ...selection, stage: 'revealing' })
   }
 
   function anotherMovie() {
     if (!result) return
-    const options = remaining.filter(movie => movie.category === result.category)
-    if (!options.length) { setNotice('В этой категории больше нет фильмов. Крутите колесо снова.'); return }
-    remember(options[Math.floor(Math.random() * options.length)])
+    const movie = alternatives[Math.floor(Math.random() * alternatives.length)]
+    if (cinema) {
+      const watched = history.watched.includes(result.id) ? history.watched : [...history.watched, result.id]
+      const drawn = movie && !used.includes(movie.id) ? [...used, movie.id] : used
+      updateHistory({ ...history, watched, drawn })
+      if (!movie) {
+        setSelection(null)
+        setNotice('Фильм отмечен как просмотренный.')
+        return
+      }
+    } else {
+      if (!movie) { setNotice('В этой категории больше нет фильмов. Крутите колесо снова.'); return }
+      remember(movie)
+    }
+    setSelection({ movie, stage: 'ready' })
   }
 
   function reset() {
     if (!window.confirm('Очистить историю просмотренных фильмов?')) return
-    localStorage.removeItem(historyKey)
-    setUsed([])
-    setResult(null)
+    clearHistory(edition)
+    setHistory(emptyHistory)
+    setSelection(null)
     setHistoryOpen(false)
     setCatalogOpen(false)
     setNotice('')
   }
 
-  return <main className="page">
+  return <main className={cinema ? 'page cinema' : 'page family'}>
+    <nav className="edition-switch" aria-label="Режим кино-колеса">
+      <button aria-pressed={!cinema} disabled={busy} onClick={() => onEditionChange('family')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 1 6 8h-3l5 6h-3l4 5h-8v3h-2v-3H3l4-5H4l5-6H6z" /></svg>
+        Семейное кино
+      </button>
+      <button aria-pressed={cinema} disabled={busy} onClick={() => onEditionChange('cinema')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18v10H3zM2 7l18-5 1 4L3 11m4-5 3 3m4-5 3 3M3 14h18" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>
+        Киномания
+      </button>
+    </nav>
     <div className="artboard">
-      <img className="artwork" src="/Wheel.png" alt="Новогодняя иллюстрация с Дедом Морозом, Снегурочкой и эльфами" />
-      <Snowfall />
+      {cinema ? <header className="wheel-layout-header cinema-marquee">
+        <h1><img src="/cinema/marquee.webp" alt="Киномания" /></h1>
+        <p><span aria-hidden="true">★</span> Подборка фильмов для уютных вечеров <span aria-hidden="true">★</span></p>
+      </header> : <>
+        <div className="wheel-layout-header" aria-hidden="true" />
+        <img className="artwork" src="/family-backdrop.webp" alt="Новогодняя иллюстрация с Дедом Морозом, Снегурочкой и эльфами" />
+        <Snowfall />
+      </>}
       <section className="wheel-position" aria-label="Интерактивное колесо выбора фильма">
         <div className="wheel-mask" aria-hidden="true" />
-        <FortuneWheel rotation={rotation} spinning={spinning} onAnimationComplete={finishSpin} />
-        <WheelHub />
-        <WheelPointer />
+        <FortuneWheel cinema={cinema} rotation={rotation} spinning={spinning} onAnimationComplete={finishSpin} />
+        <WheelHub cinema={cinema} />
+        <WheelPointer cinema={cinema} />
       </section>
-      <button className="spin-button" onClick={spin} disabled={spinning || complete || movies.length === 0} aria-label="Крутить колесо">
-        <span className="button-play">▶</span>{spinning ? 'КРУТИМ КОЛЕСО…' : 'КРУТИТЬ КОЛЕСО'}
+      <button className="spin-button" onClick={spin} disabled={busy || complete || movies.length === 0} aria-label="Крутить колесо">
+        {cinema && <svg className="spin-lights" viewBox="0 0 440 84" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="7" y="7" width="426" height="70" rx="35" pathLength="64" />
+        </svg>}
+        {cinema ? <svg className="cinema-play" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 3.8A1.5 1.5 0 0 1 6.3 2.5l15 8.2a1.5 1.5 0 0 1 0 2.6l-15 8.2A1.5 1.5 0 0 1 4 20.2Z" fill="currentColor" />
+        </svg> : <span className="button-play" aria-hidden="true">▶</span>}
+        {cinema
+          ? spinning ? 'Крутим колесо…' : 'Крутить колесо'
+          : spinning ? 'КРУТИМ КОЛЕСО…' : 'КРУТИТЬ КОЛЕСО'}
       </button>
-      <div className="status">{spinning ? 'Колесо выбирает фильм…' : movies.length ? `Осталось фильмов: ${remaining.length}` : 'Добавьте семейные фильмы в каталог'}</div>
-      <AnimatePresence>{result && !spinning && <motion.aside className="result-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-        <button className="close-result" onClick={() => setResult(null)} aria-label="Закрыть карточку фильма">×</button>
-        <div className="result-content">
-          {result.poster && <img key={result.id} className="result-poster" src={result.poster} alt={`Постер фильма «${result.title}»`} onError={event => { event.currentTarget.style.display = 'none' }} />}
-          <div className="result-info">
-            <div className="result-kicker">ВАШ ФИЛЬМ НА СЕГОДНЯ</div>
-            <h2>{result.title}</h2>
-            <div className="movie-meta">{[result.year, result.ageRating, result.duration && `${result.duration} мин`, result.imdbRating && `IMDb ${result.imdbRating}`].filter(Boolean).join(' · ')}</div>
-            {result.description && <p>{result.description}</p>}
-            <button className="other-button" onClick={anotherMovie} disabled={!remaining.some(movie => movie.category === result.category)}>Смотрел</button>
+      <div className="wheel-footer status">{spinning ? 'Колесо выбирает фильм…' : movies.length ? `Осталось фильмов: ${remaining.length}` : 'Добавьте фильмы в каталог'}</div>
+      {selection && result && <ResultReveal
+        key={rotation}
+        status={spinning ? 'idle' : selection.stage === 'revealing' ? 'playing' : 'completed'}
+        onComplete={() => setSelection(current => current?.stage === 'revealing' ? { ...current, stage: 'ready' } : current)}
+        onClose={() => setSelection(null)}
+      >
+        <aside className="result-card">
+          {selection.stage === 'ready' && <button className="close-result" onClick={() => setSelection(null)} aria-label="Закрыть карточку фильма">×</button>}
+          <div className="result-content" key={result.id}>
+            {(!cinema || result.poster) && <img key={result.id} className="result-poster" src={result.poster || `/posters/${result.id}.jpg`} alt={`Постер фильма «${result.title}»`} onError={event => { event.currentTarget.style.display = 'none' }} />}
+            <div className="result-info">
+              {!cinema && <div className="result-kicker">ВАШ ФИЛЬМ НА СЕГОДНЯ</div>}
+              <h2>{result.title}</h2>
+              {cinema ? <>
+                {result.originalTitle && result.originalTitle !== result.title &&
+                  <p className="cinema-original-title">{result.originalTitle}</p>}
+                <div className="movie-meta">
+                  {releaseYears(result)}{resultImdb && <> · <span>{resultImdb}</span></>}
+                </div>
+                {resultCategory && <p className="cinema-result-category">{resultCategory.title}</p>}
+                {(result.ageRating || result.duration) && <p>{[result.ageRating, result.duration && `${result.duration} мин`].filter(Boolean).join(' · ')}</p>}
+              </> : <div className="movie-meta">{[releaseYears(result), result.ageRating, result.duration && `${result.duration} мин`, resultImdb].filter(Boolean).join(' · ')}</div>}
+              {result.description && <p>{result.description}</p>}
+            </div>
           </div>
-        </div>
-      </motion.aside>}</AnimatePresence>
-      {complete && <div className="completion"><h2>Все фильмы просмотрены!</h2><button onClick={reset}>Начать сначала</button></div>}
+          <footer className="result-actions">
+            <button className="other-button" onClick={anotherMovie} disabled={!cinema && !alternatives.length}>Смотрел</button>
+          </footer>
+        </aside>
+      </ResultReveal>}
+      {complete && !selection && <div className="completion"><h2>{cinema ? 'Нет доступных фильмов' : 'Все фильмы просмотрены!'}</h2><button onClick={reset}>Начать сначала</button></div>}
       {notice && <div className="notice">{notice}</div>}
     </div>
     <div className="toolbar">
-      <button onClick={() => setHistoryOpen(true)}>История <span>{used.length}</span></button>
-      <button onClick={() => setCatalogOpen(true)}>Фильмы <span>{remaining.length}</span></button>
-      {used.length > 0 && <button onClick={reset}>Сбросить</button>}
+      <button disabled={busy} onClick={() => setHistoryOpen(true)}>История <span>{used.length}</span></button>
+      <button disabled={busy} onClick={() => setCatalogOpen(true)}>Фильмы <span>{remaining.length}</span></button>
+      <button disabled={busy || !canReset} onClick={reset}>Сбросить</button>
     </div>
-    <AnimatePresence>{historyOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHistoryOpen(false)}>
+    <AnimatePresence>{historyOpen && <motion.div className="modal-backdrop history-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setHistoryOpen(false)}>
       <motion.section className="history-modal" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }} onClick={event => event.stopPropagation()}>
         <button className="close-modal" onClick={() => setHistoryOpen(false)} aria-label="Закрыть">×</button>
-        <h2>История просмотров</h2>
+        <h2>{cinema ? 'История фильмов' : 'История просмотров'}</h2>
         {selectedHistory.length ? wheelCategories.map(category => {
           const categoryHistory = selectedHistory.filter(movie => movie.category === category.id)
           return categoryHistory.length ? <section className="catalog-category" key={category.id}>
             <h3>{category.title}</h3>
-            <ol>{categoryHistory.map(movie => <li key={movie.id}>{movie.title} <small>{movie.year}</small></li>)}</ol>
+            <ol>{categoryHistory.map(movie => <li key={movie.id}>{movie.title} <small>{releaseYears(movie)}{cinema && history.watched.includes(movie.id) && ' · просмотрен'}</small></li>)}</ol>
           </section> : null
         }) : <p>Пока ничего не выбрано.</p>}
-        {used.length > 0 && <button className="clear-history" onClick={reset}>Очистить историю</button>}
+        {cinema && <label className="cinema-repeat">
+          <input type="checkbox" checked={history.avoidRepeats} onChange={event => updateHistory({ ...history, avoidRepeats: event.target.checked })} />
+          Исключать повторные выпадения
+        </label>}
+        {canReset && <button className="clear-history" onClick={reset}>Очистить историю</button>}
       </motion.section>
     </motion.div>}</AnimatePresence>
     <AnimatePresence>{catalogOpen && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setCatalogOpen(false)}>
       <motion.section className="history-modal catalog-modal" initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 16, opacity: 0 }} onClick={event => event.stopPropagation()}>
         <button className="close-modal" onClick={() => setCatalogOpen(false)} aria-label="Закрыть список фильмов">×</button>
         <h2>Список фильмов</h2>
-        <p className="catalog-summary">Отмечено: {used.length} из {movies.length} · осталось {remaining.length}</p>
+        <p className="catalog-summary">Отмечено: {markedIds.length} из {movies.length} · осталось {remaining.length}</p>
         <div className="catalog-content">
           {wheelCategories.map(category => {
             const categoryMovies = movies.filter(movie => movie.category === category.id)
-            const categoryRemaining = categoryMovies.filter(movie => !used.includes(movie.id)).length
+            const categoryRemaining = categoryMovies.filter(movie => remaining.includes(movie)).length
 
             return <section className="catalog-category" key={category.id}>
               <h3>{category.title.replace(/\n/g, ' ')} <span>{categoryRemaining}/{categoryMovies.length}</span></h3>
               {categoryMovies.length ? <ul className="catalog-movies">
                 {categoryMovies.map(movie => {
-                  const watched = used.includes(movie.id)
+                  const watched = markedIds.includes(movie.id)
                   return <li
                     className={watched ? 'watched' : ''}
                     key={movie.id}
@@ -169,17 +266,17 @@ export default function App() {
                     aria-checked={watched}
                     aria-label={`${watched ? 'Снять отметку' : 'Отметить'} «${movie.title}» как просмотренный`}
                     tabIndex={0}
-                    onClick={() => toggleWatched(movie.id)}
+                    onClick={() => toggleFilmStatus(movie.id)}
                     onKeyDown={event => {
                       if (event.key === ' ' || event.key === 'Enter') {
                         event.preventDefault()
-                        toggleWatched(movie.id)
+                        toggleFilmStatus(movie.id)
                       }
                     }}
                   >
-                    <span className="catalog-check" aria-label={watched ? 'Уже выпадал' : 'Ещё не выпадал'}>{watched ? '✓' : ''}</span>
+                    <span className="catalog-check" aria-hidden="true">{watched ? '✓' : ''}</span>
                     <span className="catalog-title">{movie.title}</span>
-                    <small>{movie.year}</small>
+                    <small>{releaseYears(movie)}</small>
                   </li>
                 })}
               </ul> : <p className="catalog-empty">В этой категории пока нет фильмов.</p>}

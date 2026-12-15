@@ -1,0 +1,681 @@
+[
+  {
+    "id": "the-holdovers",
+    "title": "Оставленные",
+    "year": 2023,
+    "category": "modern_christmas",
+    "imdbRating": 7.9,
+    "originalTitle": "The Holdovers",
+    "poster": "/cinema/posters/the-holdovers.webp"
+  },
+  {
+    "id": "christmas-chronicles",
+    "title": "Рождественские хроники",
+    "year": 2018,
+    "category": "modern_christmas",
+    "imdbRating": 7.0,
+    "originalTitle": "The Christmas Chronicles",
+    "poster": "/posters/christmas-chronicles.jpg"
+  },
+  {
+    "id": "the-man-who-invented-christmas",
+    "title": "Человек, который изобрёл Рождество",
+    "year": 2017,
+    "category": "modern_christmas",
+    "imdbRating": 7.0,
+    "originalTitle": "The Man Who Invented Christmas",
+    "poster": "/cinema/posters/the-man-who-invented-christmas.webp"
+  },
+  {
+    "id": "best-christmas-pageant",
+    "title": "Лучшая рождественская постановка",
+    "year": 2024,
+    "category": "modern_christmas",
+    "imdbRating": 6.8,
+    "originalTitle": "The Best Christmas Pageant Ever",
+    "poster": "/posters/best-christmas-pageant.jpg"
+  },
+  {
+    "id": "8-bit-christmas",
+    "title": "8-битное Рождество",
+    "year": 2021,
+    "category": "modern_christmas",
+    "imdbRating": 6.7,
+    "originalTitle": "8-Bit Christmas",
+    "poster": "/posters/8-bit-christmas.jpg"
+  },
+  {
+    "id": "boy-called-christmas",
+    "title": "Мальчик по имени Рождество",
+    "year": 2021,
+    "category": "modern_christmas",
+    "imdbRating": 6.7,
+    "originalTitle": "A Boy Called Christmas",
+    "poster": "/posters/boy-called-christmas.jpg"
+  },
+  {
+    "id": "violent-night",
+    "title": "Жестокая ночь",
+    "year": 2022,
+    "category": "modern_christmas",
+    "imdbRating": 6.7,
+    "originalTitle": "Violent Night",
+    "poster": "/cinema/posters/violent-night.webp"
+  },
+  {
+    "id": "a-christmas-story-christmas",
+    "title": "Рождественская история Рождества",
+    "year": 2022,
+    "category": "modern_christmas",
+    "imdbRating": 6.7,
+    "originalTitle": "A Christmas Story Christmas",
+    "poster": "/cinema/posters/a-christmas-story-christmas.webp"
+  },
+  {
+    "id": "christmas-again",
+    "title": "Рождество, опять",
+    "year": 2014,
+    "category": "modern_christmas",
+    "imdbRating": 6.6,
+    "originalTitle": "Christmas, Again",
+    "poster": "/cinema/posters/christmas-again.webp"
+  },
+  {
+    "id": "rare-exports",
+    "title": "Санта на продажу",
+    "year": 2010,
+    "category": "modern_christmas",
+    "imdbRating": 6.6,
+    "originalTitle": "Rare Exports: A Christmas Tale",
+    "poster": "/cinema/posters/rare-exports.webp"
+  },
+  {
+    "id": "its-a-wonderful-life",
+    "title": "Эта замечательная жизнь",
+    "year": 1946,
+    "category": "christmas_classics",
+    "imdbRating": 8.6,
+    "originalTitle": "It's a Wonderful Life",
+    "poster": "/cinema/posters/its-a-wonderful-life.webp"
+  },
+  {
+    "id": "the-apartment",
+    "title": "Квартира",
+    "year": 1960,
+    "category": "christmas_classics",
+    "imdbRating": 8.3,
+    "originalTitle": "The Apartment",
+    "poster": "/cinema/posters/the-apartment.webp"
+  },
+  {
+    "id": "die-hard",
+    "title": "Крепкий орешек",
+    "year": 1988,
+    "category": "christmas_classics",
+    "imdbRating": 8.2,
+    "originalTitle": "Die Hard",
+    "poster": "/cinema/posters/die-hard.webp"
+  },
+  {
+    "id": "scrooge-1951",
+    "title": "Скрудж",
+    "year": 1951,
+    "category": "christmas_classics",
+    "imdbRating": 8.1,
+    "originalTitle": "Scrooge",
+    "poster": "/cinema/posters/scrooge-1951.webp"
+  },
+  {
+    "id": "the-shop-around-the-corner",
+    "title": "Магазинчик за углом",
+    "year": 1940,
+    "category": "christmas_classics",
+    "imdbRating": 8.0,
+    "originalTitle": "The Shop Around the Corner",
+    "poster": "/cinema/posters/the-shop-around-the-corner.webp"
+  },
+  {
+    "id": "a-christmas-story-1983",
+    "title": "Рождественская история",
+    "year": 1983,
+    "category": "christmas_classics",
+    "imdbRating": 7.9,
+    "originalTitle": "A Christmas Story",
+    "poster": "/cinema/posters/a-christmas-story-1983.webp"
+  },
+  {
+    "id": "miracle-34th-1947",
+    "title": "Чудо на 34-й улице",
+    "year": 1947,
+    "category": "christmas_classics",
+    "imdbRating": 7.9,
+    "originalTitle": "Miracle on 34th Street",
+    "poster": "/cinema/posters/miracle-34th-1947.webp"
+  },
+  {
+    "id": "joyeux-noel",
+    "title": "Счастливого Рождества",
+    "year": 2005,
+    "category": "christmas_classics",
+    "imdbRating": 7.7,
+    "originalTitle": "Joyeux Noël",
+    "poster": "/cinema/posters/joyeux-noel.webp"
+  },
+  {
+    "id": "home-alone",
+    "title": "Один дома",
+    "year": 1990,
+    "category": "christmas_classics",
+    "imdbRating": 7.7,
+    "originalTitle": "Home Alone",
+    "poster": "/posters/home-alone.jpg"
+  },
+  {
+    "id": "white-christmas",
+    "title": "Белое Рождество",
+    "year": 1954,
+    "category": "christmas_classics",
+    "imdbRating": 7.5,
+    "originalTitle": "White Christmas",
+    "poster": "/cinema/posters/white-christmas.webp"
+  },
+  {
+    "id": "die-hard-2",
+    "title": "Крепкий орешек 2",
+    "year": 1990,
+    "category": "christmas_classics",
+    "imdbRating": 7.1,
+    "originalTitle": "Die Hard 2",
+    "poster": "/cinema/posters/die-hard-2.webp"
+  },
+  {
+    "id": "christmas-story-2007",
+    "title": "Рождественская история (Финляндия)",
+    "year": 2007,
+    "category": "christmas_classics",
+    "imdbRating": 7.1,
+    "originalTitle": "Joulutarina",
+    "poster": "/posters/christmas-story-2007.jpg"
+  },
+  {
+    "id": "home-alone-2",
+    "title": "Один дома 2: Затерянный в Нью-Йорке",
+    "year": 1992,
+    "category": "christmas_classics",
+    "imdbRating": 6.9,
+    "originalTitle": "Home Alone 2: Lost in New York",
+    "poster": "/posters/home-alone-2.jpg"
+  },
+  {
+    "id": "the-family-man",
+    "title": "Семьянин",
+    "year": 2000,
+    "category": "christmas_classics",
+    "imdbRating": 6.8,
+    "originalTitle": "The Family Man",
+    "poster": "/cinema/posters/the-family-man.webp"
+  },
+  {
+    "id": "trading-places",
+    "title": "Поменяться местами",
+    "year": 1983,
+    "category": "christmas_comedies",
+    "imdbRating": 7.5,
+    "originalTitle": "Trading Places",
+    "poster": "/cinema/posters/trading-places.webp"
+  },
+  {
+    "id": "christmas-vacation",
+    "title": "Рождественские каникулы",
+    "year": 1989,
+    "category": "christmas_comedies",
+    "imdbRating": 7.5,
+    "originalTitle": "National Lampoon's Christmas Vacation",
+    "poster": "/cinema/posters/christmas-vacation.webp"
+  },
+  {
+    "id": "kiss-kiss-bang-bang",
+    "title": "Поцелуй навылет",
+    "year": 2005,
+    "category": "christmas_comedies",
+    "imdbRating": 7.5,
+    "originalTitle": "Kiss Kiss Bang Bang",
+    "poster": "/cinema/posters/kiss-kiss-bang-bang.webp"
+  },
+  {
+    "id": "christmas-in-connecticut",
+    "title": "Рождество в Коннектикуте",
+    "year": 1945,
+    "category": "christmas_comedies",
+    "imdbRating": 7.3,
+    "originalTitle": "Christmas in Connecticut",
+    "poster": "/cinema/posters/christmas-in-connecticut.webp"
+  },
+  {
+    "id": "elf",
+    "title": "Эльф",
+    "year": 2003,
+    "category": "christmas_comedies",
+    "imdbRating": 7.1,
+    "originalTitle": "Elf",
+    "poster": "/posters/elf.jpg"
+  },
+  {
+    "id": "bad-santa",
+    "title": "Плохой Санта",
+    "year": 2003,
+    "category": "christmas_comedies",
+    "imdbRating": 7.0,
+    "originalTitle": "Bad Santa",
+    "poster": "/cinema/posters/bad-santa.webp"
+  },
+  {
+    "id": "scrooged",
+    "title": "Новая рождественская сказка",
+    "year": 1988,
+    "category": "christmas_comedies",
+    "imdbRating": 6.9,
+    "originalTitle": "Scrooged",
+    "poster": "/cinema/posters/scrooged.webp"
+  },
+  {
+    "id": "the-ref",
+    "title": "Рефери (The Ref)",
+    "year": 1994,
+    "category": "christmas_comedies",
+    "imdbRating": 6.9,
+    "originalTitle": "The Ref",
+    "poster": "/cinema/posters/the-ref.webp"
+  },
+  {
+    "id": "the-santa-clause",
+    "title": "Санта-Клаус",
+    "year": 1994,
+    "category": "christmas_comedies",
+    "imdbRating": 6.6,
+    "originalTitle": "The Santa Clause",
+    "poster": "/posters/the-santa-clause.jpg"
+  },
+  {
+    "id": "little-women-2019",
+    "title": "Маленькие женщины",
+    "year": 2019,
+    "category": "winter_romance",
+    "imdbRating": 7.8,
+    "originalTitle": "Little Women",
+    "poster": "/cinema/posters/little-women-2019.webp"
+  },
+  {
+    "id": "when-harry-met-sally",
+    "title": "Когда Гарри встретил Салли",
+    "year": 1989,
+    "category": "winter_romance",
+    "imdbRating": 7.7,
+    "originalTitle": "When Harry Met Sally…",
+    "poster": "/cinema/posters/when-harry-met-sally.webp"
+  },
+  {
+    "id": "love-actually",
+    "title": "Реальная любовь",
+    "year": 2003,
+    "category": "winter_romance",
+    "imdbRating": 7.6,
+    "originalTitle": "Love Actually",
+    "poster": "/cinema/posters/love-actually.webp"
+  },
+  {
+    "id": "little-women-1994",
+    "title": "Маленькие женщины",
+    "year": 1994,
+    "category": "winter_romance",
+    "imdbRating": 7.3,
+    "originalTitle": "Little Women",
+    "poster": "/cinema/posters/little-women-1994.webp"
+  },
+  {
+    "id": "carol",
+    "title": "Кэрол",
+    "year": 2015,
+    "category": "winter_romance",
+    "imdbRating": 7.2,
+    "originalTitle": "Carol",
+    "poster": "/cinema/posters/carol.webp"
+  },
+  {
+    "id": "the-holiday",
+    "title": "Отпуск по обмену",
+    "year": 2006,
+    "category": "winter_romance",
+    "imdbRating": 7.0,
+    "originalTitle": "The Holiday",
+    "poster": "/cinema/posters/the-holiday.webp"
+  },
+  {
+    "id": "christmas-with-holly",
+    "title": "Рождество с Холли",
+    "year": 2012,
+    "category": "winter_romance",
+    "imdbRating": 7.0,
+    "originalTitle": "Christmas with Holly",
+    "poster": "/cinema/posters/christmas-with-holly.webp"
+  },
+  {
+    "id": "while-you-were-sleeping",
+    "title": "Пока ты спал",
+    "year": 1995,
+    "category": "winter_romance",
+    "imdbRating": 6.8,
+    "originalTitle": "While You Were Sleeping",
+    "poster": "/cinema/posters/while-you-were-sleeping.webp"
+  },
+  {
+    "id": "serendipity",
+    "title": "Интуиция",
+    "year": 2001,
+    "category": "winter_romance",
+    "imdbRating": 6.8,
+    "originalTitle": "Serendipity",
+    "poster": "/cinema/posters/serendipity.webp"
+  },
+  {
+    "id": "bridget-joness-diary",
+    "title": "Дневник Бриджит Джонс",
+    "year": 2001,
+    "category": "winter_romance",
+    "imdbRating": 6.8,
+    "originalTitle": "Bridget Jones's Diary",
+    "poster": "/cinema/posters/bridget-joness-diary.webp"
+  },
+  {
+    "id": "happiest-season",
+    "title": "Самый счастливый сезон",
+    "year": 2020,
+    "category": "winter_romance",
+    "imdbRating": 6.6,
+    "originalTitle": "Happiest Season",
+    "poster": "/cinema/posters/happiest-season.webp"
+  },
+  {
+    "id": "last-christmas",
+    "title": "Рождество на двоих",
+    "year": 2019,
+    "category": "winter_romance",
+    "imdbRating": 6.5,
+    "originalTitle": "Last Christmas",
+    "poster": "/cinema/posters/last-christmas.webp"
+  },
+  {
+    "id": "gentlemen-of-fortune",
+    "title": "Джентльмены удачи",
+    "year": 1971,
+    "category": "russian_christmas",
+    "imdbRating": 8.3,
+    "poster": "/cinema/posters/gentlemen-of-fortune.webp"
+  },
+  {
+    "id": "the-irony-of-fate",
+    "title": "Ирония судьбы, или С лёгким паром!",
+    "year": 1975,
+    "category": "russian_christmas",
+    "imdbRating": 8.1,
+    "poster": "/cinema/posters/the-irony-of-fate.webp"
+  },
+  {
+    "id": "morozko",
+    "title": "Морозко",
+    "year": 1964,
+    "category": "russian_christmas",
+    "imdbRating": 7.5,
+    "poster": "/cinema/posters/morozko.webp"
+  },
+  {
+    "id": "evenings-on-a-farm",
+    "title": "Вечера на хуторе близ Диканьки",
+    "year": 1961,
+    "category": "russian_christmas",
+    "imdbRating": 7.5,
+    "poster": "/posters/evenings-on-a-farm.jpg"
+  },
+  {
+    "id": "carnival-night",
+    "title": "Карнавальная ночь",
+    "year": 1956,
+    "category": "russian_christmas",
+    "imdbRating": 7.4,
+    "poster": "/cinema/posters/carnival-night.webp"
+  },
+  {
+    "id": "come-look-at-me",
+    "title": "Приходи на меня посмотреть",
+    "year": 2000,
+    "category": "russian_christmas",
+    "imdbRating": 7.3,
+    "poster": "/cinema/posters/come-look-at-me.webp"
+  },
+  {
+    "id": "charodei",
+    "title": "Чародеи",
+    "year": 1982,
+    "category": "russian_christmas",
+    "imdbRating": 7.1,
+    "poster": "/posters/charodei.jpg"
+  },
+  {
+    "id": "the-old-new-year",
+    "title": "Старый Новый год",
+    "year": 1980,
+    "category": "russian_christmas",
+    "imdbRating": 7.1,
+    "poster": "/cinema/posters/the-old-new-year.webp"
+  },
+  {
+    "id": "silver-skates",
+    "title": "Серебряные коньки",
+    "year": 2020,
+    "category": "russian_christmas",
+    "imdbRating": 7.1,
+    "poster": "/cinema/posters/silver-skates.webp"
+  },
+  {
+    "id": "the-orphan-of-kazan",
+    "title": "Сирота казанская",
+    "year": 1997,
+    "category": "russian_christmas",
+    "imdbRating": 6.9,
+    "poster": "/cinema/posters/the-orphan-of-kazan.webp"
+  },
+  {
+    "id": "poor-sasha",
+    "title": "Бедная Саша",
+    "year": 1997,
+    "category": "russian_christmas",
+    "imdbRating": 6.8,
+    "poster": "/cinema/posters/poor-sasha.webp"
+  },
+  {
+    "id": "lord-of-the-rings-trilogy",
+    "title": "Властелин колец — трилогия",
+    "year": 2001,
+    "category": "winter_atmosphere",
+    "imdbRating": 8.8,
+    "originalTitle": "The Lord of the Rings Trilogy",
+    "endYear": 2003,
+    "imdbRatingMax": 9.0,
+    "poster": "/cinema/posters/lord-of-the-rings-trilogy.webp"
+  },
+  {
+    "id": "the-grand-budapest-hotel",
+    "title": "Отель «Гранд Будапешт»",
+    "year": 2014,
+    "category": "winter_atmosphere",
+    "imdbRating": 8.1,
+    "originalTitle": "The Grand Budapest Hotel",
+    "poster": "/cinema/posters/the-grand-budapest-hotel.webp"
+  },
+  {
+    "id": "harry-potter",
+    "title": "Гарри Поттер — любая часть",
+    "year": 2001,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.4,
+    "originalTitle": "Harry Potter",
+    "endYear": 2011,
+    "imdbRatingMax": 8.1,
+    "poster": "/cinema/posters/harry-potter.webp"
+  },
+  {
+    "id": "pirates-black-pearl",
+    "title": "Пираты Карибского моря: Проклятие Чёрной жемчужины",
+    "year": 2003,
+    "category": "winter_atmosphere",
+    "imdbRating": 8.1,
+    "originalTitle": "Pirates of the Caribbean: The Curse of the Black Pearl",
+    "poster": "/cinema/posters/pirates-black-pearl.webp"
+  },
+  {
+    "id": "groundhog-day",
+    "title": "День сурка",
+    "year": 1993,
+    "category": "winter_atmosphere",
+    "imdbRating": 8.0,
+    "originalTitle": "Groundhog Day",
+    "poster": "/cinema/posters/groundhog-day.webp"
+  },
+  {
+    "id": "big-fish",
+    "title": "Большая рыба",
+    "year": 2003,
+    "category": "winter_atmosphere",
+    "imdbRating": 8.0,
+    "originalTitle": "Big Fish",
+    "poster": "/cinema/posters/big-fish.webp"
+  },
+  {
+    "id": "the-princess-bride",
+    "title": "Принцесса-невеста",
+    "year": 1987,
+    "category": "winter_atmosphere",
+    "imdbRating": 8.0,
+    "originalTitle": "The Princess Bride",
+    "poster": "/cinema/posters/the-princess-bride.webp"
+  },
+  {
+    "id": "edward-scissorhands",
+    "title": "Эдвард Руки-ножницы",
+    "year": 1990,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.9,
+    "originalTitle": "Edward Scissorhands",
+    "poster": "/cinema/posters/edward-scissorhands.webp"
+  },
+  {
+    "id": "the-hobbit-trilogy",
+    "title": "Хоббит — трилогия",
+    "year": 2012,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.4,
+    "originalTitle": "The Hobbit Trilogy",
+    "endYear": 2014,
+    "imdbRatingMax": 7.8,
+    "poster": "/cinema/posters/the-hobbit-trilogy.webp"
+  },
+  {
+    "id": "stardust",
+    "title": "Звёздная пыль",
+    "year": 2007,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.6,
+    "originalTitle": "Stardust",
+    "poster": "/cinema/posters/stardust.webp"
+  },
+  {
+    "id": "hugo",
+    "title": "Хранитель времени",
+    "year": 2011,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.5,
+    "originalTitle": "Hugo",
+    "poster": "/posters/hugo.jpg"
+  },
+  {
+    "id": "eight-below",
+    "title": "Белый плен",
+    "year": 2006,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.3,
+    "originalTitle": "Eight Below",
+    "poster": "/cinema/posters/eight-below.webp"
+  },
+  {
+    "id": "the-neverending-story",
+    "title": "Бесконечная история",
+    "year": 1984,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.3,
+    "originalTitle": "The NeverEnding Story",
+    "poster": "/cinema/posters/the-neverending-story.webp"
+  },
+  {
+    "id": "labyrinth",
+    "title": "Лабиринт",
+    "year": 1986,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.3,
+    "originalTitle": "Labyrinth",
+    "poster": "/cinema/posters/labyrinth.webp"
+  },
+  {
+    "id": "willow",
+    "title": "Виллоу",
+    "year": 1988,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.2,
+    "originalTitle": "Willow",
+    "poster": "/cinema/posters/willow.webp"
+  },
+  {
+    "id": "enchanted",
+    "title": "Зачарованная",
+    "year": 2007,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.1,
+    "originalTitle": "Enchanted",
+    "poster": "/posters/enchanted.jpg"
+  },
+  {
+    "id": "jumanji",
+    "title": "Джуманджи",
+    "year": 1995,
+    "category": "winter_atmosphere",
+    "imdbRating": 7.1,
+    "originalTitle": "Jumanji",
+    "poster": "/cinema/posters/jumanji.webp"
+  },
+  {
+    "id": "chronicles-of-narnia",
+    "title": "Хроники Нарнии: Лев, колдунья и волшебный шкаф",
+    "year": 2005,
+    "category": "winter_atmosphere",
+    "imdbRating": 6.9,
+    "originalTitle": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "poster": "/posters/chronicles-of-narnia.jpg"
+  },
+  {
+    "id": "charlie-chocolate-factory",
+    "title": "Чарли и шоколадная фабрика",
+    "year": 2005,
+    "category": "winter_atmosphere",
+    "imdbRating": 6.7,
+    "originalTitle": "Charlie and the Chocolate Factory",
+    "poster": "/posters/charlie-chocolate-factory.jpg"
+  },
+  {
+    "id": "night-at-the-museum",
+    "title": "Ночь в музее",
+    "year": 2006,
+    "category": "winter_atmosphere",
+    "imdbRating": 6.5,
+    "originalTitle": "Night at the Museum",
+    "poster": "/posters/night-at-the-museum.jpg"
+  }
+]
